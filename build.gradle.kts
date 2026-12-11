@@ -1,5 +1,6 @@
 plugins {
     id("java")
+    id("application")
     id("jacoco")
 }
 
@@ -20,6 +21,10 @@ tasks.withType<JavaCompile>().configureEach {
     options.release.set(25)
 }
 
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
+}
+
 jacoco {
     toolVersion = libs.versions.jacoco.get()
 }
@@ -31,4 +36,8 @@ tasks.test {
 
 tasks.jacocoTestReport {
     dependsOn(tasks.test)
+}
+
+application {
+    mainClass.set("ua.kpi.comsys.vthreads.PerformanceBenchmarkMain")
 }
